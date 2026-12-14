@@ -1,0 +1,24 @@
+			Dream College 
+
+1. What is Dream College ? 
+		- It's a Java based college management 
+			program. 
+
+2. Who uses it ? 
+		- Students, professors, admins, staff. 
+
+3. What does Dream College do ? 
+		- It registers members, managed courses
+			enrollments, grades and save informations. 
+
+4. How does it work? 
+	- Multiple java classes cooperate, and the
+		program saves its data in disk for later
+		retrieval
+
+5. Is it fully operational ? 
+		- The program is not fully operational 
+			 there are many improvements to be made
+       For instance no grade or semester is 
+			  actually created. Grades are stored in
+				enrollments. 
