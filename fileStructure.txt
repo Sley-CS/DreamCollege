@@ -1,0 +1,116 @@
+DreamCollege/
+|
+|-- src/
+|   |
+|   |-- DreamCollege.java
+|   |-- CollegeConsole.java
+|   |-- CollegeStorage.java
+|   |-- ConsoleInput.java
+|   |-- MenuScreens.java
+|   |-- EnrollmentStorage.java
+|   |
+|   |-- Person.java
+|   |-- Student.java
+|   |-- Professor.java
+|   |-- Staff.java
+|   |-- Admin.java
+|   |
+|   |-- Account.java
+|   |-- AccountType.java
+|   |-- AccountStatus.java
+|   |-- ContactInfo.java
+|   |-- PersonalDetails.java
+|   |-- LoginInfo.java
+|   |
+|   |-- Course.java
+|   |-- CourseSection.java
+|   |-- Department.java
+|   |-- Semester.java
+|   |-- Enrollment.java
+|   |-- EnrollmentStatus.java
+|   |-- Grade.java
+|
+|-- out/
+|   |
+|   |-- DreamCollege.class
+|   |-- CollegeConsole.class
+|   |-- CollegeStorage.class
+|   |-- ConsoleInput.class
+|   |-- MenuScreens.class
+|   |-- EnrollmentStorage.class
+|   |-- Person.class
+|   |-- Student.class
+|   |-- Professor.class
+|   |-- Staff.class
+|   |-- Admin.class
+|   |-- Account.class
+|   |-- Course.class
+|   |-- ...
+|
+|-- data/
+|
+|-- Students/
+|   |
+|   |-- STU000001/
+|   |   |-- profile.txt
+|   |   |-- contact.txt
+|   |   |-- account.txt
+|   |   |-- enrollments.txt
+|   |
+|   |-- STU000002/
+|       |-- profile.txt
+|       |-- contact.txt
+|       |-- account.txt
+|
+|-- Professors/
+|   |
+|   |-- PRF000001/
+|       |-- profile.txt
+|       |-- contact.txt
+|       |-- account.txt
+|
+|-- Staff/
+|   |
+|   |-- STF000001/
+|       |-- profile.txt
+|       |-- contact.txt
+|       |-- account.txt
+|
+|-- Admins/
+|   |
+|   |-- ADM000001/
+|       |-- profile.txt
+|       |-- contact.txt
+|       |-- account.txt
+|
+|-- Courses/
+|   |-- CS120.txt
+|   |-- MATH101.txt
+|   |-- ENG101.txt
+|
+|-- Grades/
+|
+|-- Logins/
+|   |-- credentials.properties
+|
+|-- Counters/
+|   |-- STU_last_id.txt
+|   |-- PRF_last_id.txt
+|   |-- STF_last_id.txt
+|   |-- ADM_last_id.txt
+|
+|-- Archives/
+|
+|-- Students/
+|   |-- STU000003/
+|       |-- profile.txt
+|       |-- contact.txt
+|       |-- account.txt
+|       |-- enrollments.txt
+|
+|-- Professors/
+|-- Staff/
+|-- Admins/
+|
+|-- Courses/
+|-- CS101.txt
