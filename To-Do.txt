@@ -1,0 +1,16 @@
+	1. Refactor CollegeConsole
+		why: it contains too many methods
+
+	2. write class/methods to store grade files in Grades folder instead of saving them in enrollments.
+	grade_path: data/Grades/STU000124/grades.txt
+
+	Or: should a grade file be stored in a student's directory instead ? 
+
+ a grade will be treated as a properties. 
+example: grades.txt
+					#DreamCollege
+					#Student STU000123 Grades
+					CS120=A
+					BIO=F
+
+3. Implement Semester files 
