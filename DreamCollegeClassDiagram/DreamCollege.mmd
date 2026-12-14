@@ -1,0 +1,234 @@
+classDiagram
+  class Account["Account"] {
+    -String userName
+    -String password
+    -LocalDateTime dateCreated
+    -AccountStatus status
+    -AccountType accountType
+    +Account(String userName, String password, AccountType accountType)
+    +Account(String userName, String password, AccountType accountType, AccountStatus status, LocalDateTime dateCreated)
+    +getUserName() String
+    +getPassword() String
+    +getDateCreated() LocalDateTime
+    +getStatus() AccountStatus
+    +getAccountType() AccountType
+    +setAccountStatus(AccountStatus status) void
+  }
+  class AccountStatus["AccountStatus"] {
+    <<enum>>
+  }
+  class AccountType["AccountType"] {
+    <<enum>>
+  }
+  class Admin["Admin"] {
+    -String staffId
+    +Admin(String firstName, String lastName, LocalDate dateOfBirth, ContactInfo contactInfo, Account account, String staffId)
+    +getAdminId() String
+    +setAdminId(String staffId) void
+  }
+  class CollegeConsole["CollegeConsole"] {
+    -Path DATA
+    -CollegeStorage storage
+    -EnrollmentStorage enrollmentStorage
+    -ConsoleInput console
+    -Map<String, Person> people
+    -Map<String, Course> courses
+    -Properties logins
+    +CollegeConsole()
+    +main(String[] args) void
+    -startup() void
+    -run() void
+    -setupAdmin() void
+    -register() void
+    -login() void
+    -home(Person p) void
+    -profile(Person p) void
+    -settings(Person p) void
+    -showEnrollments(Student s, boolean gradesOnly) void
+    -studentMenu(Student s, String choice) void
+    -professorMenu(Professor p, String choice) void
+    -listCourses() void
+    -adminMenu(String choice) void
+  }
+  class CollegeStorage["CollegeStorage"] {
+    +Path DATA
+    +property(Properties p, String key) String
+    +read(Path path) Properties
+    +save(Path path, Properties p) void
+    +folder(AccountType type) Path
+    +idOf(Person person) String
+    +nextId(AccountType type, Map<String, Person> people) String
+    +savePerson(Person person) void
+    +loadPerson(Path dir, Properties logins) Person
+  }
+  class ConsoleInput["ConsoleInput"] {
+    -Scanner input
+    +ConsoleInput(Scanner input)
+    +ask(String label) String
+    +required(String label) String
+  }
+  class ContactInfo["ContactInfo"] {
+    -String email
+    -String phone
+    -String address
+    +ContactInfo(String email, String phone, String address)
+    +getEmail() String
+    +getPhone() String
+    +getAddress() String
+    +getContactInfo() String
+    +setEmail(String email) void
+    +setPhone(String phone) void
+    +setAddress(String address) void
+  }
+  class Course["Course"] {
+    -String courseName
+    -String courseCode
+    -int credits
+    -Department department
+    +Course(String courseName, String courseCode, int credits, Department department)
+    +getCourseName() String
+    +getCourseCode() String
+    +getCredits() int
+    +getDepartment() Department
+  }
+  class CourseSection["CourseSection"] {
+    -String sectionId
+    -Course course
+    -Semester semester
+    -Professor professor
+    -int capacity
+    +CourseSection(String sectionId, Course course, Semester semester, Professor professor, int capacity)
+    +sectionId() String
+    +course() Course
+    +semester() Semester
+    +professor() Professor
+    +capacity() int
+  }
+  class Department["Department"] {
+    -String departmentName
+    -String departmentCode
+    +Department(String departmentName, String departmentCode)
+    +getDepartmentName() String
+    +getDepartmentCode() String
+  }
+  class DreamCollege["DreamCollege"] {
+    +main(String[] args) void
+  }
+  class Enrollment["Enrollment"] {
+    -Student student
+    -CourseSection section
+    -Grade grade
+    -EnrollmentStatus status
+    -LocalDate enrollmentDate
+    +Enrollment(Student student, CourseSection section, LocalDate enrollmentDate)
+    +getStudent() Student
+    +getSection() CourseSection
+    +getGrade() Grade
+    +getStatus() EnrollmentStatus
+    +getEnrollmentDate() LocalDate
+    +setGrade(Grade grade) void
+    +setStatus(EnrollmentStatus status) void
+    +toString() String
+  }
+  class EnrollmentStatus["EnrollmentStatus"] {
+    <<enum>>
+  }
+  class EnrollmentStorage["EnrollmentStorage"] {
+    -CollegeStorage storage
+    +EnrollmentStorage(CollegeStorage storage)
+    +enrollmentFile(String studentId) Path
+    +enrollments(String id) Properties
+  }
+  class Grade["Grade"] {
+    <<enum>>
+  }
+  class LoginInfo["LoginInfo"] {
+    -String username
+    -String password
+    +LoginInfo(String username, String password)
+    +getUsername() String
+    +getPassword() String
+  }
+  class MenuScreens["MenuScreens"] {
+    +mainMenu() void
+    +memberMenu(Person p) void
+  }
+  class Person["Person"] {
+    -String firstName
+    -String lastName
+    -LocalDate dateOfBirth
+    -ContactInfo contactInfo
+    -Account account
+    +Person(String firstName, String lastName, LocalDate dateOfBirth, ContactInfo ContactInfo, Account account)
+    +getFullName() String
+    +getDateOfBirth() LocalDate
+    +getContactInfo() ContactInfo
+    +getAccount() Account
+    +getFirstName() String
+    +getLastName() String
+    +setFirstName(String firstName) void
+    +setLastName(String lastName) void
+    +addContactInfo(ContactInfo contactInfo) void
+    +addAccount(Account account) void
+  }
+  class PersonalDetails["PersonalDetails"] {
+    -String firstName
+    -String lastName
+    +PersonalDetails(String firstName, String lastName)
+    +getFirstName() String
+    +getLastName() String
+  }
+  class Professor["Professor"] {
+    -String professorId
+    -String degree
+    +Professor(String firstName, String lastName, LocalDate dateOfBirth, ContactInfo contactInfo, Account account, String professorId, String degree)
+    +getProfessorId() String
+    +getDegree() String
+    +setProfessorId(String professorId) void
+    +setDegree(String degree) void
+  }
+  class Semester["Semester"] {
+    <<record>>
+    -String term
+    -int year
+  }
+  class Staff["Staff"] {
+    -String staffId
+    -String role
+    +Staff(String firstName, String lastName, LocalDate dateOfBirth, ContactInfo contactInfo, Account account, String staffId, String role)
+    +getStaffId() String
+    +getRole() String
+    +setStaffId(String staffId) void
+    +setRole(String role) void
+  }
+  class Student["Student"] {
+    -String studentId
+    -String major
+    +Student(String firstName, String lastName, LocalDate dateOfBirth, ContactInfo contactInfo, Account account, String studentId, String major)
+    +getStudentId() String
+    +getMajor() String
+    +setStudentId(String studentId) void
+    +setMajor(String major) void
+  }
+  Person <|-- Admin
+  Person <|-- Professor
+  Person <|-- Staff
+  Person <|-- Student
+  CourseSection --> Course : course
+  CourseSection --> Semester : semester
+  CourseSection --> Professor : professor
+  Course --> Department : department
+  CollegeConsole --> CollegeStorage : storage
+  CollegeConsole --> EnrollmentStorage : enrollmentStorage
+  CollegeConsole --> ConsoleInput : console
+  CollegeConsole --> Person : people
+  CollegeConsole --> Course : courses
+  Account --> AccountStatus : status
+  Account --> AccountType : accountType
+  EnrollmentStorage --> CollegeStorage : storage
+  Enrollment --> Student : student
+  Enrollment --> CourseSection : section
+  Enrollment --> Grade : grade
+  Enrollment --> EnrollmentStatus : status
+  Person --> ContactInfo : contactInfo
+  Person --> Account : account

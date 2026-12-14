@@ -1,0 +1,164 @@
+@startuml DreamCollege_Class_Diagram
+skinparam classAttributeIconSize 0
+left to right direction
+class DreamCollege {
+  + main(args: String[]): void {static}
+}
+class CollegeConsole {
+ - console: ConsoleInput
+ - storage: CollegeStorage
+ - enrollmentStorage: EnrollmentStorage
+ - people: Map<String, Person>
+ - courses: Map<String, Course>
+ - logins: Properties
+ + main(args: String[]): void {static}
+ - startup(): void
+ - run(): void
+ - setupAdmin(): void
+ - register(): void
+ - login(): void
+ - home(p: Person): void
+ - profile(p: Person): void
+ - settings(p: Person): void
+ - showEnrollments(s: Student, gradesOnly: boolean): void
+ - studentMenu(s: Student, choice: String): void
+ - professorMenu(p: Professor, choice: String): void
+ - listCourses(): void
+ - adminMenu(choice: String): void
+}
+class ConsoleInput { - input: Scanner
+ + ask(label: String): String
+ + required(label: String): String }
+class MenuScreens { + mainMenu(): void {static}
+ + memberMenu(p: Person): void {static} }
+class CollegeStorage { + DATA: Path {static}
+ + property(p: Properties, key: String): String
+ + read(path: Path): Properties
+ + save(path: Path, p: Properties): void
+ + folder(type: AccountType): Path
+ + idOf(person: Person): String
+ + nextId(type: AccountType, people: Map): String
+ + savePerson(person: Person): void
+ + loadPerson(dir: Path, logins: Properties): Person }
+class EnrollmentStorage { - storage: CollegeStorage
+ + enrollmentFile(studentId: String): Path
+ + enrollments(id: String): Properties }
+class Person { - firstName: String
+ - lastName: String
+ - dateOfBirth: LocalDate
+ - contactInfo: ContactInfo
+ - account: Account
+ + getFullName(): String
+ + getContactInfo(): ContactInfo
+ + getAccount(): Account }
+class Student { - studentId: String
+ - major: String
+ + getStudentId(): String
+ + getMajor(): String }
+class Professor { - professorId: String
+ - degree: String
+ + getProfessorId(): String
+ + getDegree(): String }
+class Staff { - staffId: String
+ - role: String
+ + getStaffId(): String
+ + getRole(): String }
+class Admin { - staffId: String
+ + getAdminId(): String }
+class Account { - userName: String
+ - password: String
+ - dateCreated: LocalDateTime
+ - status: AccountStatus
+ - accountType: AccountType }
+class ContactInfo { - email: String
+ - phone: String
+ - address: String }
+class Course { - courseName: String
+ - courseCode: String
+ - credits: int
+ - department: Department }
+class Department { - departmentName: String
+ - departmentCode: String }
+class CourseSection { - sectionId: String
+ - course: Course
+ - semester: Semester
+ - professor: Professor
+ - capacity: int }
+class Enrollment
+class Semester <<record>>
+enum Grade { A
+ B
+ C
+ D
+ F }
+enum AccountType { ADMIN
+ STUDENT
+ PROFESSOR
+ STAFF }
+enum AccountStatus { ACTIVE
+ LOCKED
+ SUSPENDED }
+enum EnrollmentStatus { ENROLLED
+ COMPLETED
+ DROPPED
+ WITHDRAWN }
+class PersonalDetails
+class LoginInfo
+DreamCollege ..> CollegeConsole : launches
+CollegeConsole *-- ConsoleInput
+CollegeConsole *-- CollegeStorage
+CollegeConsole *-- EnrollmentStorage
+CollegeConsole ..> MenuScreens : displays via
+CollegeConsole o-- "0..*" Person : people map
+CollegeConsole o-- "0..*" Course : courses map
+EnrollmentStorage --> CollegeStorage
+CollegeStorage ..> Person : saves / reconstructs
+CollegeStorage ..> AccountType
+Person <|-- Student
+Person <|-- Professor
+Person <|-- Staff
+Person <|-- Admin
+Person *-- ContactInfo
+Person *-- Account
+Account --> AccountType
+Account --> AccountStatus
+Course --> Department
+CourseSection --> Course
+CourseSection --> Semester
+CourseSection --> Professor
+Enrollment ..> Grade
+Enrollment ..> EnrollmentStatus
+note right of CollegeConsole
+  Registration, grading, and archive operations
+  are still coordinated here in this version.
+end note
+@enduml
+
+@startuml DreamCollege_Registration_Sequence
+actor User
+participant DreamCollege
+participant CollegeConsole
+participant ConsoleInput
+participant CollegeStorage
+participant "Person/Account" as Model
+participant "File system" as FS
+User -> DreamCollege : launch
+DreamCollege -> CollegeConsole : main(args)
+CollegeConsole -> CollegeConsole : startup()
+CollegeConsole -> CollegeStorage : loadPerson(...) for saved members
+CollegeStorage -> FS : read profile/contact/account
+FS --> CollegeStorage : properties
+CollegeStorage --> CollegeConsole : Person
+User -> CollegeConsole : choose Register
+CollegeConsole -> ConsoleInput : required(...) for details
+ConsoleInput --> CollegeConsole : entered strings
+CollegeConsole -> CollegeStorage : nextId(type, people)
+CollegeStorage -> FS : update counter file
+CollegeStorage --> CollegeConsole : member ID
+CollegeConsole -> Model : new Account(...), new Student/Professor/Staff(...)
+CollegeConsole -> CollegeStorage : savePerson(person)
+CollegeStorage -> FS : write profile/contact/account files
+CollegeConsole -> FS : via storage.save(credentials.properties)
+CollegeConsole -> CollegeConsole : people.put(id, person)
+CollegeConsole --> User : Registered: ID
+@enduml
